@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100d1b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>FALCON IRAN — Demo</title>
+<style>
+:root{--bg:#100d1b;--panel:#211b32;--panel2:#191426;--line:#39304d;--text:#f5f0ff;--muted:#aaa0bd;--purple:#8660f5;--gold:#e9bd62;--green:#18c69a;--red:#ef6680}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;font-size:14px}
+header{padding:20px 16px 14px;background:#191329;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:11px}.logo{width:48px;height:48px;border-radius:15px;background:var(--purple);display:grid;place-items:center;font-size:25px;font-weight:bold}
+h1{font-size:22px;margin:0 0 5px;direction:ltr;text-align:right}.sub{color:var(--muted);font-size:12px}.demo{border:1px solid #816332;background:#35291b;color:#f4d48f;border-radius:30px;padding:9px 13px;font-size:12px;white-space:nowrap}
+nav{display:flex;gap:8px;overflow:auto;padding-top:17px;scrollbar-width:none}nav button{flex:0 0 auto;background:#28213b;border:1px solid var(--line);color:#c9c0d8;padding:11px 14px;border-radius:13px;font:inherit}nav button.active{background:var(--purple);color:white;border-color:var(--purple)}
+main{max-width:1050px;margin:auto;padding:15px}.notice{background:#35291b;border:1px solid #806033;color:#f1d79e;border-radius:15px;padding:13px;line-height:1.9;margin-bottom:14px;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;min-width:0}.stat .k{color:var(--muted);font-size:12px}.stat .v{font-size:23px;font-weight:bold;margin:13px 0 5px}.stat .hint{color:var(--muted);font-size:11px}
+.section{margin-top:14px}.section h2{font-size:16px;margin:0 0 12px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.market-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.market{display:flex;align-items:center;gap:9px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px}.market input,.asset input{accent-color:var(--purple);width:18px;height:18px}.market small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.asset-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.asset{display:flex;align-items:center;gap:6px;background:#181323;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px}
+.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.field label{display:block;color:var(--muted);font-size:11px;margin-bottom:6px}.field select,.field input{width:100%;background:#151120;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit}
+.btn{background:var(--purple);color:white;border:0;border-radius:11px;padding:11px 15px;font:inherit}.btn.secondary{background:#302741;border:1px solid var(--line)}.btn:active{opacity:.8}
+.chart-wrap{height:250px;background:#151120;border:1px solid var(--line);border-radius:13px;padding:8px}.chart-wrap canvas{width:100%;height:100%}
+.tabs{display:none}.tabs.active{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:var(--muted)}.pill{font-size:11px;border-radius:30px;padding:5px 9px;background:#302741;color:#cfc5e3}.buy{color:var(--green)}.sell{color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:right;padding:11px 8px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:normal}
+.table-wrap{overflow:auto}.strategy{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.strategy:last-child{border:0}.strategy small{display:block;color:var(--muted);margin-top:5px}
+.signal{padding:12px;border-radius:12px;background:#181323;border:1px solid var(--line);margin-top:8px}
+.indicator-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.indicator-card{background:#181323;border:1px solid var(--line);border-radius:12px;padding:11px;min-width:0}.indicator-card label{display:flex;align-items:center;gap:8px;font-weight:bold}.indicator-card input[type=checkbox]{accent-color:var(--purple);width:18px;height:18px}.indicator-card small{display:block;color:var(--muted);font-size:10px;line-height:1.8;margin:6px 0 0 26px}.indicator-settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:9px 0 0 26px}.indicator-settings .field label{font-size:10px}.indicator-settings .field input,.indicator-settings .field select{padding:8px;font-size:12px}
+footer{text-align:center;color:var(--muted);font-size:10px;padding:25px 10px}
+@media(max-width:650px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.controls{grid-template-columns:repeat(2,minmax(0,1fr))}header{padding-top:14px}.logo{width:42px;height:42px}h1{font-size:19px}.card{padding:13px}main{padding:12px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="head">
+  <div class="brand"><div class="logo">F</div><div><h1>FALCON IRAN</h1><div class="sub">داشبورد پایش استراتژی‌های معاملاتی</div></div></div>
+  <span class="demo">نسخه آزمایشی · PWA</span>
+ </div>
+ <nav>
+  <button class="active" data-tab="overview">نمای کلی</button>
+  <button data-tab="strategies">استراتژی‌ها</button>
+  <button data-tab="scanner">اسکنر بازار</button>
+  <button data-tab="history">تاریخچه سیگنال</button>
+  <button data-tab="risk">مدیریت ریسک</button>
+  <button data-tab="builder">ساخت استراتژی من</button>
+ </nav>
+</header>
+<main>
+ <div class="notice">⚠️ نسخه دمو با داده‌های ساختگی و آموزشی اجرا می‌شود. این برنامه به API بازارها متصل نیست و هیچ سفارش واقعی ثبت نمی‌کند.</div>
+
+ <section id="overview" class="tabs active">
+  <div class="grid">
+   <div class="card stat"><div class="k">وضعیت موتور</div><div class="v" style="color:var(--gold)">DEMO</div><div class="hint">آماده پایش آزمایشی</div></div>
+   <div class="card stat"><div class="k">بازارهای فعال</div><div class="v" id="marketCount">۰</div><div class="hint">از ۵ گروه بازار</div></div>
+   <div class="card stat"><div class="k">استراتژی‌ها</div><div class="v">۵</div><div class="hint">۴ هسته Falcon + Golden</div></div>
+   <div class="card stat"><div class="k">تایم‌فریم‌ها</div><div class="v">۹</div><div class="hint">از ۱ دقیقه تا ماهانه</div></div>
+  </div>
+  <div class="section card">
+   <div class="section-head"><h2>انتخاب بازارها</h2><span class="pill">انتخاب چندگانه</span></div>
+   <div class="market-grid">
+    <label class="market"><input class="market-check" type="checkbox" value="بورس ایران" checked><span>🇮🇷 <b>بورس ایران</b><small>سهام و شاخص‌های داخلی</small></span></label>
+    <label class="market"><input class="market-check" type="checkbox" value="ارز دیجیتال" checked><span>₿ <b>ارز دیجیتال</b><small>BTC، ETH و آلت‌کوین‌ها</small></span></label>
+    <label class="market"><input class="market-check" type="checkbox" value="فارکس"><span>💱 <b>فارکس</b><small>جفت‌ارزهای اصلی و فرعی</small></span></label>
+    <label class="market"><input class="market-check" type="checkbox" value="کالاها و فلزات"><span>🪙 <b>کالاها و فلزات</b><small>طلا، نقره، مس و نفت</small></span></label>
+    <label class="market"><input class="market-check" type="checkbox" value="شاخص‌ها"><span>📊 <b>شاخص‌ها</b><small>DXY، S&P 500 و NASDAQ</small></span></label>
+   </div>
+   <div class="row" style="margin-top:13px"><span class="muted" id="selectedMarkets">۲ بازار انتخاب شده</span><button class="btn secondary" id="allMarkets">انتخاب همه</button></div>
+  </div>
+  <div class="section card">
+   <div class="section-head"><h2>نمادهای قابل پایش</h2><span class="pill">نمونه دمو</span></div>
+   <div class="asset-list" id="assets"></div>
+  </div>
+  <div class="section card">
+   <div class="section-head"><h2>نمودار نمایشی BTC/USDT</h2><select id="chartTf" style="background:#151120;color:white;border:1px solid var(--line);padding:8px;border-radius:9px"><option>۱ دقیقه</option><option>۵ دقیقه</option><option>۱۵ دقیقه</option><option>۳۰ دقیقه</option><option>۱ ساعت</option><option>۴ ساعت</option><option>۱ روز</option><option>۱ هفته</option><option>۱ ماه</option></select></div>
+   <div class="chart-wrap"><canvas id="chart"></canvas></div>
+   <div class="row" style="margin-top:10px"><span class="muted">قیمت نمایشی</span><b id="price">۶۷٬۴۲۰.۵۰ USDT</b></div>
+  </div>
+ </section>
+
+ <section id="strategies" class="tabs">
+  <div class="card">
+   <h2>موتور پنج استراتژی</h2>
+   <div class="strategy"><div><b>۱. داخل بلوک سفارش صعودی</b><small>Inside Bullish Order Block</small></div><span class="pill buy">خرید</span></div>
+   <div class="strategy"><div><b>۲. داخل بلوک سفارش نزولی</b><small>Inside Bearish Order Block</small></div><span class="pill sell">فروش</span></div>
+   <div class="strategy"><div><b>۳. بالای بلوک صعودی</b><small>Above Bullish Order Block</small></div><span class="pill buy">خرید</span></div>
+   <div class="strategy"><div><b>۴. زیر بلوک نزولی</b><small>Below Bearish Order Block</small></div><span class="pill sell">فروش</span></div>
+   <div class="strategy"><div><b>۵. Golden Dec–Mar</b><small>فیلتر فصلی دسامبر تا مارس؛ نیازمند اعتبارسنجی داده تاریخی</small></div><span class="pill" style="color:var(--gold)">فصلی</span></div>
+  </div>
+  <div class="section card">
+   <h2>تنظیمات موتور</h2>
+   <div class="controls">
+    <div class="field"><label>تعریف Order Block</label><select><option>Standard</option></select></div>
+    <div class="field"><label>زمان سیگنال</label><select><option>Touch</option></select></div>
+    <div class="field"><label>تایم‌فریم‌ها</label><select><option>All 9</option></select></div>
+   </div>
+   <p class="muted" style="font-size:11px;line-height:1.9">این تنظیمات در نسخه دمو نمایشی هستند. تعریف دقیق قواعد ورود، ابطال بلوک، BOS/Displacement و فیلترهای Golden باید پیش از استفاده عملی نهایی و بک‌تست شوند.</p>
+  </div>
+ </section>
+
+ <section id="scanner" class="tabs">
+  <div class="card">
+   <div class="section-head"><h2>اسکنر بازار</h2><button class="btn" id="scanBtn">اسکن نمایشی</button></div>
+   <div class="controls">
+    <div class="field"><label>بازار</label><select id="scanMarket"><option>همه بازارهای انتخاب‌شده</option><option>بورس ایران</option><option>ارز دیجیتال</option><option>فارکس</option><option>کالاها و فلزات</option><option>شاخص‌ها</option></select></div>
+    <div class="field"><label>تایم‌فریم</label><select><option>۱ دقیقه</option><option>۵ دقیقه</option><option>۱۵ دقیقه</option><option>۱ ساعت</option><option>۴ ساعت</option><option>۱ روز</option><option>۱ هفته</option><option>۱ ماه</option></select></div>
+    <div class="field"><label>نوع سیگنال</label><select><option>Touch</option><option>همه</option></select></div>
+   </div>
+   <div id="scanResults" style="margin-top:14px"><div class="signal muted">برای مشاهده نمونه سیگنال‌ها، دکمه اسکن نمایشی را بزنید.</div></div>
+  </div>
+ </section>
+
+ <section id="history" class="tabs">
+  <div class="card"><h2>تاریخچه سیگنال‌های دمو</h2><div class="table-wrap"><table><thead><tr><th>نماد</th><th>استراتژی</th><th>جهت</th><th>تایم‌فریم</th><th>وضعیت</th></tr></thead><tbody id="historyRows"><tr><td>BTC/USDT</td><td>Inside Bullish OB</td><td class="buy">BUY</td><td>۱۵ دقیقه</td><td>آزمایشی</td></tr><tr><td>XAU/USD</td><td>Golden Dec–Mar</td><td class="buy">BUY</td><td>۱ روز</td><td>آزمایشی</td></tr><tr><td>EUR/USD</td><td>Inside Bearish OB</td><td class="sell">SELL</td><td>۱ ساعت</td><td>آزمایشی</td></tr></tbody></table></div></div>
+ </section>
+
+ <section id="builder" class="tabs">
+  <div class="card">
+   <div class="section-head"><h2>ساخت استراتژی من</h2><span class="pill">ابزار طراحی دمو</span></div>
+   <p class="muted" style="font-size:12px;line-height:1.9;margin-top:-4px">قواعد دلخواهت را انتخاب کن، برای استراتژی نام بگذار و آن را به فهرست استراتژی‌های شخصی اضافه کن. در این نسخه، ذخیره‌سازی فقط در همین صفحه و به‌صورت آزمایشی انجام می‌شود.</p>
+   <div class="controls">
+    <div class="field"><label>نام استراتژی</label><input id="customName" type="text" placeholder="مثلاً Falcon Gold Setup"></div>
+    <div class="field"><label>گروه بازار</label><select id="customMarket"><option>ارز دیجیتال</option><option>فارکس</option><option>بورس ایران</option><option>کالاها و فلزات</option><option>شاخص‌ها</option></select></div>
+    <div class="field"><label>نماد</label><input id="customSymbol" type="text" placeholder="مثلاً XAU/USD یا BTC/USDT"></div>
+    <div class="field"><label>تایم‌فریم</label><select id="customTf"><option>۱ دقیقه</option><option>۵ دقیقه</option><option>۱۵ دقیقه</option><option>۳۰ دقیقه</option><option>۱ ساعت</option><option>۴ ساعت</option><option>۱ روز</option><option>۱ هفته</option><option>۱ ماه</option><option>همه ۹ تایم‌فریم</option></select></div>
+    <div class="field"><label>نوع Order Block</label><select id="customOb"><option>Standard</option><option>آخرین کندل مخالف</option><option>Order Block همراه BOS</option></select></div>
+    <div class="field"><label>زمان صدور سیگنال</label><select id="customTrigger"><option>Touch</option><option>تأیید بسته‌شدن کندل</option><option>Touch + تأیید کندل</option></select></div>
+    <div class="field"><label>جهت معامله</label><select id="customDirection"><option>خرید و فروش</option><option>فقط خرید</option><option>فقط فروش</option></select></div>
+    <div class="field"><label>فیلتر تأییدی</label><select id="customFilter"><option>بدون فیلتر</option><option>RSI</option><option>SMA 200</option><option>RSI + SMA 200</option><option>BOS / Displacement</option><option>Golden Dec–Mar</option></select></div>
+    <div class="field"><label>حداکثر ریسک هر معامله (%)</label><input id="customRisk" type="number" value="1" min="0.1" max="5" step="0.1"></div>
+   </div>
+   <div class="section" style="margin-top:16px">
+    <div class="section-head"><h2>ابزارهای تحلیل تکنیکال</h2><span class="pill">انتخاب چندگانه</span></div>
+    <p class="muted" style="font-size:11px;line-height:1.8;margin-top:-5px">هر تعداد ابزار را خواستی انتخاب کن. پارامترها قابل تنظیم‌اند و در تعریف استراتژی ذخیره می‌شوند.</p>
+    <div class="indicator-grid">
+     <div class="indicator-card"><label><input type="checkbox" class="indicator-check" value="Bollinger Bands">Bollinger Bands</label><small>باند بالا، میانی و پایین برای سنجش نوسان و بازگشت/شکست.</small><div class="indicator-settings"><div class="field"><label>دوره</label><input id="bbPeriod" type="number" value="20" min="2"></div><div class="field"><label>انحراف معیار</label><input id="bbDev" type="number" value="2" min="0.1" step="0.1"></div></div></div>
+     <div class="indicator-card"><label><input type="checkbox" class="indicator-check" value="RSI 14 + Divergence">RSI 14 و واگرایی</label><small>تشخیص ناحیه اشباع خرید/فروش و واگرایی معمولی صعودی/نزولی.</small><div class="indicator-settings"><div class="field"><label>دوره RSI</label><input id="rsiPeriod" type="number" value="14" min="2"></div><div class="field"><label>اشباع خرید</label><input id="rsiOver" type="number" value="70" min="51" max="99"></div><div class="field"><label>اشباع فروش</label><input id="rsiUnder" type="number" value="30" min="1" max="49"></div></div></div>
+     <div class="indicator-card"><label><input type="checkbox" class="indicator-check" value="MACD + Divergence">MACD و واگرایی</label><small>تقاطع خط MACD و سیگنال، هیستوگرام و واگرایی.</small><div class="indicator-settings"><div class="field"><label>سریع</label><input id="macdFast" type="number" value="12" min="1"></div><div class="field"><label>کند</label><input id="macdSlow" type="number" value="26" min="2"></div><div class="field"><label>سیگنال</label><input id="macdSignal" type="number" value="9" min="1"></div></div></div>
+     <div class="indicator-card"><label><input type="checkbox" class="indicator-check" value="Trendline">Trendline (خط روند)</label><small>ترسیم خط روند بر پایه نقاط چرخش قیمت و بررسی شکست/واکنش.</small><div class="indicator-settings"><div class="field"><label>عمق نقاط چرخش</label><input id="trendPivot" type="number" value="5" min="2"></div></div></div>
+     <div class="indicator-card"><label><input type="checkbox" class="indicator-check" value="Channel">Channel (کانال)</label><small>شناسایی کانال صعودی، نزولی یا خنثی و واکنش به مرزها.</small><div class="indicator-settings"><div class="field"><label>روش</label><select id="channelMethod"><option>Pivot-based</option><option>Regression</option></select></div><div class="field"><label>دوره بررسی</label><input id="channelLookback" type="number" value="50" min="10"></div></div></div>
+     <div class="indicator-card"><label><input type="checkbox" class="indicator-check" value="Support & Resistance Zone">Support &amp; Resistance Zone</label><small>مناطق حمایت و مقاومت با تلورانس قابل تنظیم؛ نه صرفاً یک خط قیمت.</small><div class="indicator-settings"><div class="field"><label>تعداد کندل بررسی</label><input id="srLookback" type="number" value="100" min="20"></div><div class="field"><label>عرض منطقه (%)</label><input id="srTolerance" type="number" value="0.3" min="0.01" step="0.01"></div></div></div>
+     <div class="indicator-card"><label><input type="checkbox" class="indicator-check" value="Trend Changes">Trend Changes (تغییر روند)</label><small>تشخیص تغییر ساختار/جهت روند با شکست سقف یا کف معتبر و تأیید کندل.</small><div class="indicator-settings"><div class="field"><label>تأیید</label><select id="trendConfirm"><option>بسته‌شدن کندل</option><option>شکست و Retest</option><option>شکست ساختار + Retest</option></select></div></div></div>
+    </div>
+    <div class="controls" style="margin-top:12px"><div class="field"><label>نحوه ترکیب ابزارهای انتخاب‌شده</label><select id="indicatorLogic"><option value="AND">همه شروط باید برقرار باشند (AND)</option><option value="OR">برقراری حداقل یک شرط کافی است (OR)</option></select></div></div>
+   </div>
+   <div class="row" style="margin-top:14px;flex-wrap:wrap">
+    <button class="btn" id="createStrategy">ساخت استراتژی</button>
+    <button class="btn secondary" id="resetStrategy">پاک‌کردن فرم</button>
+   </div>
+   <div id="builderMessage" class="muted" style="font-size:11px;margin-top:10px" aria-live="polite"></div>
+  </div>
+  <div class="section card">
+   <div class="section-head"><h2>استراتژی‌های ساخته‌شده من</h2><span class="pill" id="customCount">۰ مورد</span></div>
+   <div id="customStrategies"><div class="signal muted">هنوز استراتژی شخصی نساخته‌ای.</div></div>
+  </div>
+ </section>
+
+ <section id="risk" class="tabs">
+  <div class="card">
+   <h2>مدیریت ریسک — ماشین‌حساب دمو</h2>
+   <div class="controls">
+    <div class="field"><label>سرمایه فرضی (دلار)</label><input id="capital" type="number" value="1000" min="0"></div>
+    <div class="field"><label>ریسک هر معامله (%)</label><input id="riskPct" type="number" value="1" min="0" max="100" step=".1"></div>
+    <div class="field"><label>فاصله حد ضرر (%)</label><input id="stopPct" type="number" value="2" min=".01" step=".1"></div>
+   </div>
+   <button class="btn" id="calcRisk" style="margin-top:12px">محاسبه حجم فرضی</button>
+   <div class="signal" id="riskResult">مقادیر را وارد کنید و محاسبه را بزنید.</div>
+   <p class="muted" style="font-size:11px;line-height:1.9">این محاسبه آموزشی است و کارمزد، لغزش قیمت، اهرم و محدودیت‌های هر بازار را لحاظ نمی‌کند.</p>
+  </div>
+ </section>
+</main>
+<footer>FALCON IRAN DEMO · داده‌ها ساختگی‌اند · بدون اتصال به کارگزاری یا صرافی</footer>
+<script>
+const marketAssets={
+ "بورس ایران":["فولاد","فملی","شستا","خودرو","شاخص کل"],
+ "ارز دیجیتال":["BTC/USDT","ETH/USDT","BNB/USDT","SOL/USDT"],
+ "فارکس":["EUR/USD","GBP/USD","USD/JPY","AUD/USD"],
+ "کالاها و فلزات":["XAU/USD طلا","XAG/USD نقره","مس","نفت WTI"],
+ "شاخص‌ها":["DXY","S&P 500 (SPX)","NASDAQ 100 (NDX)"]
+};
+const faDigits=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+function updateMarkets(){
+ const selected=[...document.querySelectorAll('.market-check:checked')].map(x=>x.value);
+ try{localStorage.setItem('falcon-markets',JSON.stringify(selected));}catch(e){}
+ document.getElementById('marketCount').textContent=faDigits(selected.length);
+ document.getElementById('selectedMarkets').textContent=faDigits(selected.length)+" بازار انتخاب شده";
+ const all=selected.flatMap(m=>marketAssets[m]||[]);
+ document.getElementById('assets').innerHTML=all.length?all.map(a=>`<span class="asset">${a}</span>`).join(""):'<span class="muted">هنوز بازاری انتخاب نشده است.</span>';
+}
+document.querySelectorAll('.market-check').forEach(x=>x.addEventListener('change',updateMarkets));
+document.getElementById('allMarkets').addEventListener('click',()=>{
+ const boxes=[...document.querySelectorAll('.market-check')],all=boxes.every(x=>x.checked);
+ boxes.forEach(x=>x.checked=!all);updateMarkets();
+});
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));
+ document.querySelectorAll('.tabs').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));
+ if(b.dataset.tab==='overview')drawChart();
+}));
+function drawChart(){
+ const c=document.getElementById('chart'),r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;
+ c.width=r.width*d;c.height=r.height*d;const ctx=c.getContext('2d');ctx.scale(d,d);
+ const w=r.width,h=r.height;ctx.clearRect(0,0,w,h);
+ ctx.strokeStyle='#39304d';ctx.lineWidth=1;
+ for(let i=1;i<4;i++){let y=h*i/4;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
+ let vals=[.72,.67,.74,.51,.56,.42,.54,.32,.43,.25,.37,.35,.56,.43,.49,.28,.34,.17,.25,.12,.2,.08];
+ ctx.beginPath();vals.forEach((v,i)=>{let x=i*w/(vals.length-1),y=v*(h-20)+10;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.strokeStyle='#18c69a';ctx.lineWidth=3;ctx.stroke();
+}
+window.addEventListener('resize',drawChart);
+document.getElementById('scanBtn').addEventListener('click',()=>{
+ const examples=[
+ ['BTC/USDT','Inside Bullish OB','BUY','۱۵ دقیقه','buy'],
+ ['XAU/USD','Above Bullish OB','BUY','۱ ساعت','buy'],
+ ['EUR/USD','Inside Bearish OB','SELL','۱ ساعت','sell'],
+ ['DXY','Below Bearish OB','SELL','۴ ساعت','sell'],
+ ['فولاد','Inside Bullish OB','BUY','۱ روز','buy']
+ ];
+ const chosen=[...document.querySelectorAll('.market-check:checked')].map(x=>x.value);
+ const html=examples.filter((e,i)=>chosen.length===0|| (i===0&&chosen.includes('ارز دیجیتال'))||(i===1&&chosen.includes('کالاها و فلزات'))||(i===2&&chosen.includes('فارکس'))||(i===3&&chosen.includes('شاخص‌ها'))||(i===4&&chosen.includes('بورس ایران')));
+ document.getElementById('scanResults').innerHTML=html.length?html.map(e=>`<div class="signal row"><div><b>${e[0]}</b><div class="muted" style="font-size:11px;margin-top:5px">${e[1]} · ${e[3]}</div></div><b class="${e[4]}">${e[2]}</b></div>`).join(""):'<div class="signal muted">برای اسکن، حداقل یک بازار انتخاب کنید.</div>';
+});
+let personalStrategies=[];
+try{personalStrategies=JSON.parse(localStorage.getItem('falcon-personal-strategies')||'[]');if(!Array.isArray(personalStrategies))personalStrategies=[];}catch(e){personalStrategies=[];}
+function renderPersonalStrategies(){
+ const host=document.getElementById('customStrategies');
+ document.getElementById('customCount').textContent=faDigits(personalStrategies.length)+' مورد';
+ if(!personalStrategies.length){host.innerHTML='<div class="signal muted">هنوز استراتژی شخصی نساخته‌ای.</div>';return;}
+ host.innerHTML=personalStrategies.map((s,i)=>`<div class="signal">
+  <div class="row"><b>${s.name}</b><button class="btn secondary" style="padding:6px 9px;font-size:11px" data-remove="${i}">حذف</button></div>
+  <div class="muted" style="font-size:11px;line-height:2;margin-top:7px">${s.market} · ${s.symbol||'همه نمادها'} · ${s.tf}<br>Order Block: ${s.ob} · سیگنال: ${s.trigger}<br>جهت: ${s.direction} · فیلتر: ${s.filter} · ریسک: ${s.risk}%<br>ابزارها: ${s.indicators.length?s.indicators.join('، '):'بدون ابزار اضافه'}<br>منطق ترکیب: ${s.logic==='AND'?'همه شروط (AND)':'حداقل یک شرط (OR)'}</div>
+  <span class="pill" style="display:inline-block;margin-top:7px">تعریف‌شده؛ هنوز بک‌تست نشده</span>
+ </div>`).join('');
+ host.querySelectorAll('[data-remove]').forEach(btn=>btn.addEventListener('click',()=>{
+  personalStrategies.splice(Number(btn.dataset.remove),1);try{localStorage.setItem('falcon-personal-strategies',JSON.stringify(personalStrategies));}catch(e){}renderPersonalStrategies();
+ }));
+}
+document.getElementById('createStrategy').addEventListener('click',()=>{
+ const name=document.getElementById('customName').value.trim();
+ const risk=Number(document.getElementById('customRisk').value);
+ const msg=document.getElementById('builderMessage');
+ if(!name){msg.textContent='لطفاً برای استراتژی یک نام وارد کن.';return;}
+ if(!(risk>0&&risk<=5)){msg.textContent='ریسک باید بیشتر از صفر و حداکثر ۵ درصد باشد.';return;}
+ personalStrategies.push({
+  name,market:document.getElementById('customMarket').value,
+  symbol:document.getElementById('customSymbol').value.trim(),
+  tf:document.getElementById('customTf').value,
+  ob:document.getElementById('customOb').value,
+  trigger:document.getElementById('customTrigger').value,
+  direction:document.getElementById('customDirection').value,
+  filter:document.getElementById('customFilter').value,risk,
+  indicators:[...document.querySelectorAll('.indicator-check:checked')].map(x=>x.value),
+  logic:document.getElementById('indicatorLogic').value,
+  indicatorParams:{bbPeriod:bbPeriod.value,bbDev:bbDev.value,rsiPeriod:rsiPeriod.value,rsiOver:rsiOver.value,rsiUnder:rsiUnder.value,macdFast:macdFast.value,macdSlow:macdSlow.value,macdSignal:macdSignal.value,trendPivot:trendPivot.value,channelMethod:channelMethod.value,channelLookback:channelLookback.value,srLookback:srLookback.value,srTolerance:srTolerance.value,trendConfirm:trendConfirm.value}
+ });
+ renderPersonalStrategies();msg.textContent='استراتژی و ابزارهای انتخابی به فهرست شخصی اضافه شدند. این تعریف هنوز سیگنال زنده تولید نمی‌کند.';
+});
+document.getElementById('resetStrategy').addEventListener('click',()=>{
+ ['customName','customSymbol'].forEach(id=>document.getElementById(id).value='');
+ document.getElementById('customRisk').value='1';
+ document.getElementById('builderMessage').textContent='فرم پاک شد.';
+});
+document.getElementById('calcRisk').addEventListener('click',()=>{
+ const cap=Number(document.getElementById('capital').value),rp=Number(document.getElementById('riskPct').value),sp=Number(document.getElementById('stopPct').value);
+ const out=document.getElementById('riskResult');
+ if(!(cap>0&&rp>0&&rp<=100&&sp>0)){out.textContent='لطفاً مقادیر معتبر وارد کنید.';return;}
+ const loss=cap*rp/100,position=loss/(sp/100);
+ out.innerHTML=`ریسک نقدی فرضی: <b>${loss.toFixed(2)} دلار</b><br>حجم اسمی فرضی موقعیت: <b>${position.toFixed(2)} دلار</b>`;
+});
+try{
+ const savedMarkets=JSON.parse(localStorage.getItem('falcon-markets')||'null');
+ if(Array.isArray(savedMarkets)){
+  document.querySelectorAll('.market-check').forEach(x=>x.checked=savedMarkets.includes(x.value));
+ }
+}catch(e){}
+updateMarkets();drawChart();renderPersonalStrategies();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+document.getElementById('chartTf').addEventListener('change',drawChart);
+</script>
+</body></html>
